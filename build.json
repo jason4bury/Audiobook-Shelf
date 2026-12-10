@@ -1,0 +1,21 @@
+{
+  "AppName": "Audiobook Shelf",
+  "EntryScript": "src\\Audiobook-Shelf.ps1",
+  "Icon": "assets\\Audiobook-Shelf.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for playing audiobooks and audio dramas and remembering where you stopped in each one",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Audiobook-Shelf.ps1": "src\\Audiobook-Shelf.ps1",
+      "New-AudiobookShelfShortcut.ps1": "src\\New-AudiobookShelfShortcut.ps1",
+      "Audiobook Shelf.cmd": "release\\Audiobook Shelf.cmd",
+      "assets\\Audiobook-Shelf.ico": "assets\\Audiobook-Shelf.ico",
+      "assets\\Audiobook-Shelf.png": "assets\\Audiobook-Shelf.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-AudiobookShelfShortcut.ps1"
+  }
+}
