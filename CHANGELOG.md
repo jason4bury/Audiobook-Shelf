@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.02] - 2026-12-25
+
+### Changed
+- **Help** now names every button: Add a library folder, Find it, Open folder, and -30s and +30s.
+
 ## [1.01] - 2026-12-13
 
 ### Changed

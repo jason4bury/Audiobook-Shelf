@@ -29,7 +29,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Audiobook Shelf v<version>".
 $script:AppName     = 'Audiobook Shelf'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for playing audiobooks and audio dramas and remembering where you stopped in each one'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Audiobook-Shelf'
@@ -812,10 +812,10 @@ function Show-About {
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
 WHAT IT DOES
-Audiobook Shelf plays your audiobooks and audio dramas, and remembers where you stopped in every one. Your books are shown as a shelf of covers, each with a bar showing how much you've heard. Click a book to see its details and chapters; double-click it, or click Play, to start or carry on.
+Audiobook Shelf plays your audiobooks and audio dramas, and remembers where you stopped in every one. Your books are shown as a shelf of covers, each with a bar showing how much you've heard. Click a book to see its details and chapters; double-click it, or click Play, to start or carry on. Open folder (beside the book's details, or right-click a cover) opens the book's folder in File Explorer.
 
 YOUR LIBRARY FOLDERS
-Open Settings and click Add folder to tell it where your books are. You can add as many folders as you like, on this PC or on a network drive, and Remove folder takes one off the list (nothing is deleted). Audiobook Shelf only reads these folders: it never changes, moves or renames anything in them.
+Open Settings and click Add folder to tell it where your books are. You can add as many folders as you like, on this PC or on a network drive, and Remove folder takes one off the list (nothing is deleted). When there are no folders yet, the shelf shows Add a library folder, which opens Settings. Audiobook Shelf only reads these folders: it never changes, moves or renames anything in them.
 
 HOW BOOKS ARE FOUND
 A book is a folder of audio files (MP3, M4A, M4B, AAC, WMA, WAV or FLAC). The files play in name order, so "01", "02" ... "10" come in the right order. A book split into CD 1, CD 2 (or Disc 1, Disc 2) folders counts as one book. A single file is a book of its own when it sits straight in a library folder, or when a folder holds several M4B files.
@@ -840,7 +840,7 @@ REMOVING A BOOK
 Remove (beside the book's details), or right-click a cover and pick Remove from shelf, takes a book off the shelf and forgets where you'd got to in it. Its files stay where they are, and Scan again puts any books you've taken off the shelf back on it. Tick "Also move its files to the Recycle Bin" to get rid of the files too: they go to the Recycle Bin (never deleted outright), so you can still Restore them from there. Only the book's own folder or files are moved, never a library folder or a folder with other books in it.
 
 PLAYING
-Play starts the book you've picked, or carries on from where you stopped. The bar at the bottom has: previous chapter, back 30 seconds, play/pause, forward 30 seconds and next chapter. Drag the slider (or click on it) to move within the chapter. Beside it is the time left in the chapter and in the whole book.
+Play starts the book you've picked, or carries on from where you stopped. The bar at the bottom has: previous chapter, back 30 seconds (-30s), play/pause, forward 30 seconds (+30s) and next chapter. Drag the slider (or click on it) to move within the chapter. Beside it is the time left in the chapter and in the whole book.
 When you carry on, it goes back a few seconds first (5 unless you change it in Settings), so you don't miss a word.
 
 CHAPTERS
@@ -862,7 +862,7 @@ M4B BOOKS
 Windows won't play a file that ends in .m4b, although it's really the same kind of file as an .m4a. So Audiobook Shelf gives Windows a second name for the file ending in .m4a (a "hard link", which takes no extra room) in its own folder in %LOCALAPPDATA%\Audiobook Shelf\Play, and plays that. If the book is on a different drive from that folder, or on a network drive, a copy is made there instead, which can take a moment for a big book. These are tidied away when you close the app. Your own file is never changed.
 
 FFPROBE
-FFprobe is a free program that comes with FFmpeg. Audiobook Shelf uses it, if it's on your PC, to read chapters inside M4B books and the tags and lengths of your files. It finds it by itself when it's on your PATH (for example installed with winget); otherwise open Settings and use Browse to point to ffprobe.exe. Without FFprobe, Windows' own file details are used, and each M4B book plays as one chapter.
+FFprobe is a free program that comes with FFmpeg. Audiobook Shelf uses it, if it's on your PC, to read chapters inside M4B books and the tags and lengths of your files. It finds it by itself when it's on your PATH (for example installed with winget); otherwise open Settings and use Browse to point to ffprobe.exe. Find it (in Settings) looks for ffprobe.exe on this PC again. Without FFprobe, Windows' own file details are used, and each M4B book plays as one chapter.
 
 SETTINGS
 Settings has your library folders, where FFprobe is, the names whose releases are audio dramas, how far to go back when you carry on, and the look: Light, Dark or the same as Windows (the start setting), used from the next start. Settings stays open after Save; Close shuts it.
