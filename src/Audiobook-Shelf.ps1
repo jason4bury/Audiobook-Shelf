@@ -29,7 +29,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Audiobook Shelf v<version>".
 $script:AppName     = 'Audiobook Shelf'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for playing audiobooks and audio dramas and remembering where you stopped in each one'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Audiobook-Shelf'
@@ -296,7 +296,7 @@ public string SortCompany { get; set; }
                 try { using (System.Drawing.Image img = System.Drawing.Image.FromHbitmap(hb)) { img.Save(outPath, System.Drawing.Imaging.ImageFormat.Jpeg); } }
                 finally { DeleteObject(hb); }
                 return true;
-            } catch { return false; }
+            } catch { return false; /* no picture Windows can make: no cover */ }
         }
     }
 }
@@ -406,7 +406,7 @@ function Test-DarkLook {
         'Light' { return $false }
         default {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }   # no Windows look setting to read: use the light look
         }
     }
 }
@@ -971,7 +971,7 @@ $script:ScanCode = {
         $dir = $Info.DirectoryName
         if (-not $script:shellDirs.ContainsKey($dir)) { $script:shellDirs[$dir] = $script:shell.Namespace($dir) }
         $item = $script:shellDirs[$dir].ParseName($Info.Name)
-        $p = { param($n) try { $v = $item.ExtendedProperty($n); if ($v -is [array]) { ($v | Where-Object { $_ }) -join '; ' } elseif ($null -ne $v) { [string]$v } else { '' } } catch { '' } }
+        $p = { param($n) try { $v = $item.ExtendedProperty($n); if ($v -is [array]) { ($v | Where-Object { $_ }) -join '; ' } elseif ($null -ne $v) { [string]$v } else { '' } } catch { '' <# that detail isn't there for this file #> } }
         $dur = 0.0
         try { $d = $item.ExtendedProperty('System.Media.Duration'); if ($d) { $dur = [double]$d / 10000000 } } catch { Write-Verbose 'no duration' }
         $r = [pscustomobject]@{
@@ -1037,8 +1037,8 @@ $script:ScanCode = {
             if ($old -and $old.Sig -eq $sig -and $old.PSObject.Properties['Genre']) { $newFiles[$info.FullName] = $old }
             else {
                 $m = $null
-                if ($Ffprobe) { try { $m = Read-ByProbe $info.FullName } catch { $m = $null } }
-                if (-not $m) { try { $m = Read-ByShell $info } catch { $m = $null } }
+                if ($Ffprobe) { try { $m = Read-ByProbe $info.FullName } catch { $m = $null <# ffprobe couldn't read it: Windows' own reader is tried next #> } }
+                if (-not $m) { try { $m = Read-ByShell $info } catch { $m = $null <# unreadable: the file is listed with blank details (runs for every file, so not logged) #> } }
                 if (-not $m) { $m = [pscustomobject]@{ Dur = 0.0; Title = ''; Album = ''; Artist = ''; AlbumArtist = ''; Narrator = ''; Composer = ''; Genre = ''; Company = ''; Copyright = ''; Pic = $false; Chapters = @() } }
                 $m | Add-Member -NotePropertyName Sig -NotePropertyValue $sig -Force
                 $newFiles[$info.FullName] = $m
@@ -1137,7 +1137,7 @@ $script:ScanCode = {
             }
         }
 
-        $added = try { if ($g.Single) { $files[0].CreationTimeUtc.Ticks } else { (Get-Item -LiteralPath $g.Dir).CreationTimeUtc.Ticks } } catch { 0 }
+        $added = try { if ($g.Single) { $files[0].CreationTimeUtc.Ticks } else { (Get-Item -LiteralPath $g.Dir).CreationTimeUtc.Ticks } } catch { 0 }   # no date: sorts as the oldest
         $books.Add([pscustomobject]@{
                 Id = $id; Dir = $g.Dir; Single = $g.Single; Title = $title; Author = $author; Narrator = $narrator
                 Series = $series; Company = $company; Genre = $genre; TagAuthor = $tagAuthor; TopFolder = $topFolder
