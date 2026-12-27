@@ -29,7 +29,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Audiobook Shelf v<version>".
 $script:AppName     = 'Audiobook Shelf'
-$script:AppVersion  = '1.03'
+$script:AppVersion  = '1.04'
 $script:Description = 'PowerShell/WPF tool for playing audiobooks and audio dramas and remembering where you stopped in each one'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Audiobook-Shelf'
@@ -811,103 +811,167 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
-Audiobook Shelf plays your audiobooks and audio dramas, and remembers where you stopped in every one. Your books are shown as a shelf of covers, each with a bar showing how much you've heard. Click a book to see its details and chapters; double-click it, or click Play, to start or carry on. Open folder (beside the book's details, or right-click a cover) opens the book's folder in File Explorer.
+=== Getting started
+## What it does
+Audiobook Shelf plays your audiobooks and audio dramas, and remembers where you stopped in every one. Your books are shown as a shelf of covers, each with a bar showing how much you've heard.
+- Click a book to see its details and chapters; double-click it, or click Play, to start or carry on.
+- Open folder (beside the book's details, or right-click a cover) opens the book's folder in File Explorer.
+## Your library folders
+- Open Settings and click Add folder to tell it where your books are. You can add as many folders as you like, on this PC or on a network drive.
+- Remove folder takes one off the list (nothing is deleted).
+- When there are no folders yet, the shelf shows Add a library folder, which opens Settings.
+Audiobook Shelf only reads these folders: it never changes, moves or renames anything in them.
 
-YOUR LIBRARY FOLDERS
-Open Settings and click Add folder to tell it where your books are. You can add as many folders as you like, on this PC or on a network drive, and Remove folder takes one off the list (nothing is deleted). When there are no folders yet, the shelf shows Add a library folder, which opens Settings. Audiobook Shelf only reads these folders: it never changes, moves or renames anything in them.
-
-HOW BOOKS ARE FOUND
-A book is a folder of audio files (MP3, M4A, M4B, AAC, WMA, WAV or FLAC). The files play in name order, so "01", "02" ... "10" come in the right order. A book split into CD 1, CD 2 (or Disc 1, Disc 2) folders counts as one book. A single file is a book of its own when it sits straight in a library folder, or when a folder holds several M4B files.
-The best way to keep your books is Author\Title: a folder for each author (or each range of audio dramas), and inside it a folder for each book, named with the book's title. Then the folder names give the author and title. A folder in between (Author\Series\Title) is the series. If you file books by who released them instead (Company\Title), open Settings and set "the folder inside your library folder is" to the company: then the author comes from the tags.
-A book that sits straight in a library folder takes its title from the files' album tag (or the folder's name) and its author from the album artist or artist tag. The narrator and the company that released it come from the tags too; Edit details changes them if the tags are wrong or missing.
+=== Your books
+## How books are found
+- A book is a folder of audio files (MP3, M4A, M4B, AAC, WMA, WAV or FLAC). The files play in name order, so "01", "02" ... "10" come in the right order.
+- A book split into CD 1, CD 2 (or Disc 1, Disc 2) folders counts as one book.
+- A single file is a book of its own when it sits straight in a library folder, or when a folder holds several M4B files.
+## Author and title
+The best way to keep your books is Author\Title: a folder for each author (or each range of audio dramas), and inside it a folder for each book, named with the book's title. Then the folder names give the author and title.
+- A folder in between (Author\Series\Title) is the series.
+- If you file books by who released them instead (Company\Title), open Settings and set "the folder inside your library folder is" to the company: then the author comes from the tags.
+- A book that sits straight in a library folder takes its title from the files' album tag (or the folder's name) and its author from the album artist or artist tag.
+- The narrator and the company that released it come from the tags too; Edit details changes them if the tags are wrong or missing.
+## Scanning
 The first look through a big library can take a minute or two; what it finds is kept, so after that it starts at once and only looks at files that are new or have changed. Scan again looks through your folders again.
-
-COVERS
-Any picture in the book's folder (or its CD 1, CD 2 folders) is used as its cover: JPG, PNG, BMP, GIF or WebP, whatever it's called. One called cover, folder or front comes first; otherwise the biggest. If there isn't one, the picture inside the audio files (MP3 or M4A/M4B) is used, from the first file that has one. Books with no picture at all get a plain cover with their title. Covers taken out of the files are kept in %LOCALAPPDATA%\Audiobook Shelf; nothing is ever saved in your folders.
-
-THE SHELF
-Continue listening shows the books you've started and not finished, the last one you played first. All books shows everything, and Finished shows the ones you've heard to the end. Show picks Everything, just Audiobooks or just Audio dramas. Type in the search box to find a book; the box beside it says where to look: Everything, Title, Author, Narrator or Released by (the company that released it). Clear empties the search. Sort sets the order: by who released it (the start setting: books are grouped under each company's name, A to Z, with Unknown company last), or by title, author, when you last played it or when it was added.
-Under each cover it says New, how much you've heard (such as 45% heard) or Finished.
-
-AUDIOBOOKS AND AUDIO DRAMAS
+## Covers
+- Any picture in the book's folder (or its CD 1, CD 2 folders) is used as its cover: JPG, PNG, BMP, GIF or WebP, whatever it's called. One called cover, folder or front comes first; otherwise the biggest.
+- If there isn't one, the picture inside the audio files (MP3 or M4A/M4B) is used, from the first file that has one.
+- Books with no picture at all get a plain cover with their title.
+Covers taken out of the files are kept in %LOCALAPPDATA%\Audiobook Shelf; nothing is ever saved in your folders.
+## Audiobooks and audio dramas
 Every book is an audiobook or an audio drama. A book is an audio drama when its genre tag says drama, radio play or full cast, or when it's released by (or filed under) one of the names in Settings, Audio dramas. Anything else is an audiobook. Edit details can set any book either way.
 
-EDIT DETAILS
+=== The shelf
+## What's shown
+- Continue listening shows the books you've started and not finished, the last one you played first.
+- All books shows everything, and Finished shows the ones you've heard to the end.
+- Show picks Everything, just Audiobooks or just Audio dramas.
+- Under each cover it says New, how much you've heard (such as 45% heard) or Finished.
+## Finding and sorting
+- Type in the search box to find a book; the box beside it says where to look: Everything, Title, Author, Narrator or Released by (the company that released it). Clear empties the search.
+- Sort sets the order: by who released it (the start setting: books are grouped under each company's name, A to Z, with Unknown company last), or by title, author, when you last played it or when it was added.
+## Edit details
 Edit details (beside the book's details) changes who reads it, who released it and whether it's an audiobook or an audio drama. These are kept in book-details.json; your audio files are never changed. Empty a box to go back to what the tags say.
+## Removing a book
+- Remove (beside the book's details), or right-click a cover and pick Remove from shelf, takes a book off the shelf and forgets where you'd got to in it. Its files stay where they are, and Scan again puts any books you've taken off the shelf back on it.
+- Tick "Also move its files to the Recycle Bin" to get rid of the files too: they go to the Recycle Bin (never deleted outright), so you can still Restore them from there.
+- Only the book's own folder or files are moved, never a library folder or a folder with other books in it.
 
-REMOVING A BOOK
-Remove (beside the book's details), or right-click a cover and pick Remove from shelf, takes a book off the shelf and forgets where you'd got to in it. Its files stay where they are, and Scan again puts any books you've taken off the shelf back on it. Tick "Also move its files to the Recycle Bin" to get rid of the files too: they go to the Recycle Bin (never deleted outright), so you can still Restore them from there. Only the book's own folder or files are moved, never a library folder or a folder with other books in it.
-
-PLAYING
-Play starts the book you've picked, or carries on from where you stopped. The bar at the bottom has: previous chapter, back 30 seconds (-30s), play/pause, forward 30 seconds (+30s) and next chapter. Drag the slider (or click on it) to move within the chapter. Beside it is the time left in the chapter and in the whole book.
+=== Playing
+## The player
+Play starts the book you've picked, or carries on from where you stopped. The bar at the bottom has:
+- Previous chapter, back 30 seconds (-30s), play/pause, forward 30 seconds (+30s) and next chapter.
+- A slider: drag it (or click on it) to move within the chapter. Beside it is the time left in the chapter and in the whole book.
 When you carry on, it goes back a few seconds first (5 unless you change it in Settings), so you don't miss a word.
-
-CHAPTERS
-Each file is a chapter. An M4B book that has its chapters inside it is shown with those chapters, as long as FFprobe is found (see FFPROBE below). Click a chapter in the list beside the shelf to jump to it. The chapter playing now is marked.
-
-SPEED
+## Chapters
+Each file is a chapter. An M4B book that has its chapters inside it is shown with those chapters, as long as FFprobe is found (see More). Click a chapter in the list beside the shelf to jump to it. The chapter playing now is marked.
+## Speed
 Pick the speed from 0.75x to 2x. The voice keeps its normal pitch at faster and slower speeds. The speed is kept for next time.
-
-SLEEP TIMER
+## Sleep timer
 Pick 15, 30, 45 or 60 minutes, or End of chapter. Shortly before the time is up, the sound fades out, then it pauses and remembers where you were. Pick Off to stop the timer.
+## Where you stopped
+- Where you are is saved every few seconds while it plays, when you pause and when you close the app.
+- Mark finished and Mark not finished change a book's tick by hand; Start again puts a book back to the beginning.
+## Keyboard
+- Space: play or pause.
+- Left and Right arrows: back or forward 30 seconds.
+- Page Up and Page Down: previous or next chapter.
+- F1: this Help.
+- The media keys on your keyboard work while the window is in front. (Keys don't play or pause while you're typing in the search box.)
 
-KEYBOARD
-Space: play or pause. Left and Right arrows: back or forward 30 seconds. Page Up and Page Down: previous or next chapter. F1: this Help. The media keys on your keyboard work while the window is in front. (Keys don't play or pause while you're typing in the search box.)
-
-WHERE YOU STOPPED
-Where you are is saved every few seconds while it plays, when you pause and when you close the app. Mark finished and Mark not finished change a book's tick by hand; Start again puts a book back to the beginning.
-
-M4B BOOKS
-Windows won't play a file that ends in .m4b, although it's really the same kind of file as an .m4a. So Audiobook Shelf gives Windows a second name for the file ending in .m4a (a "hard link", which takes no extra room) in its own folder in %LOCALAPPDATA%\Audiobook Shelf\Play, and plays that. If the book is on a different drive from that folder, or on a network drive, a copy is made there instead, which can take a moment for a big book. These are tidied away when you close the app. Your own file is never changed.
-
-FFPROBE
-FFprobe is a free program that comes with FFmpeg. Audiobook Shelf uses it, if it's on your PC, to read chapters inside M4B books and the tags and lengths of your files. It finds it by itself when it's on your PATH (for example installed with winget); otherwise open Settings and use Browse to point to ffprobe.exe. Find it (in Settings) looks for ffprobe.exe on this PC again. Without FFprobe, Windows' own file details are used, and each M4B book plays as one chapter.
-
-SETTINGS
-Settings has your library folders, where FFprobe is, the names whose releases are audio dramas, how far to go back when you carry on, and the look: Light, Dark or the same as Windows (the start setting), used from the next start. Settings stays open after Save; Close shuts it.
-
-WHERE YOUR SETTINGS ARE KEPT
+=== More
+## M4B books
+Windows won't play a file that ends in .m4b, although it's really the same kind of file as an .m4a. So Audiobook Shelf gives Windows a second name for the file ending in .m4a (a "hard link", which takes no extra room) in its own folder in %LOCALAPPDATA%\Audiobook Shelf\Play, and plays that.
+If the book is on a different drive from that folder, or on a network drive, a copy is made there instead, which can take a moment for a big book. These are tidied away when you close the app. Your own file is never changed.
+## FFprobe
+FFprobe is a free program that comes with FFmpeg. Audiobook Shelf uses it, if it's on your PC, to read chapters inside M4B books and the tags and lengths of your files.
+- It finds it by itself when it's on your PATH (for example installed with winget); otherwise open Settings and use Browse to point to ffprobe.exe.
+- Find it (in Settings) looks for ffprobe.exe on this PC again.
+- Without FFprobe, Windows' own file details are used, and each M4B book plays as one chapter.
+## Settings
+- Your library folders, where FFprobe is, the names whose releases are audio dramas, and how far to go back when you carry on.
+- The look: Light, Dark or the same as Windows (the start setting), used from the next start.
+- Settings stays open after Save; Close shuts it.
+## Where your settings are kept
 Your settings and where you stopped in each book are kept on this PC in %APPDATA%\Audiobook Shelf (settings.json, progress.json and book-details.json). The list of books and the covers it keeps so it starts quickly are in %LOCALAPPDATA%\Audiobook Shelf. About shows the full paths. Nothing is sent anywhere.
 '@
 
 function Show-Help {
-    <# Help, scrolled to a section if one is named (its heading, such as 'M4B BOOKS'). #>
-    param([string]$Section)
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="740" Height="680" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $hostPanel = $w.FindName('HelpHost'); $scroll = $w.FindName('HelpScroll')
-    $sections = @{}
-    $tb = $null
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        $isHead = $line -cmatch '^[A-Z][A-Z0-9 ,:?'']+$'
-        if ($isHead -or -not $tb) {
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
+    }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
             $tb = New-Object Windows.Controls.TextBlock
-            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 21
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
             [void]$hostPanel.Children.Add($tb)
-            if ($isHead) { $sections[$line] = $tb }
-        } elseif ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($isHead) { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        }
+        $st.Scroll.ScrollToTop()
     }
-    if ($Section -and $sections[$Section]) {
-        $target = $sections[$Section]
-        $w.Add_ContentRendered({ $scroll.ScrollToVerticalOffset($target.TranslatePoint((New-Object Windows.Point 0, 0), $hostPanel).Y) }.GetNewClosure())
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
     }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
